@@ -9,6 +9,8 @@ export type Draft = {
   answers: Answers
   latitude: number | null
   longitude: number | null
+  /** Vrai une fois la commune posée sur l’écran Adresse. Les fiches d’avant n’ont pas cette marque. */
+  addressWithCommune: boolean
 }
 
 const TEST_SAMPLE_PEOPLE = [
@@ -54,6 +56,7 @@ export function emptyDraft(): Draft {
     answers: emptyAnswers(),
     latitude: null,
     longitude: null,
+    addressWithCommune: true,
   }
 }
 
@@ -88,6 +91,8 @@ export function sanitizeDraft(input: unknown): Draft | null {
   if (!('modeConditions' in rawAnswers) && step >= 12) step += 1
   // Les fiches d’avant la remarque libre gardent la relecture.
   if (!('closingNote' in rawAnswers) && step >= 18) step += 1
+  // Les fiches d’avant le regroupement de la commune avec l’adresse reculent d’un cran à partir de l’adresse.
+  if (source.addressWithCommune !== true && step >= 2) step -= 1
   const code = typeof source.code === 'string' ? source.code.trim().toUpperCase() : ''
   return {
     code: isResponseCode(code) ? code : responseCode(),
@@ -97,6 +102,7 @@ export function sanitizeDraft(input: unknown): Draft | null {
     answers,
     latitude: coordinate(source.latitude, 90),
     longitude: coordinate(source.longitude, 180),
+    addressWithCommune: true,
   }
 }
 

@@ -47,10 +47,9 @@ import {
 } from './survey'
 
 describe('questionnaire', () => {
-  test('commence par le nom, la commune et l’adresse, puis la visite et l’accord', () => {
+  test('commence par le nom et l’adresse, puis la visite et l’accord', () => {
     expect(buildSteps(emptyAnswers()).map((step) => step.kind)).toEqual([
       'name',
-      'commune',
       'address',
       'visit',
       'consent',

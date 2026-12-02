@@ -78,14 +78,7 @@ export function Interview() {
   const opened = draft !== null
 
   useEffect(() => {
-    const current = draftRef.current
-    if (!current) return
-    const stepsNow = buildSteps(current.answers)
-    const stepNow = stepsNow[Math.min(current.step, stepsNow.length - 1)]
-    if (stepNow?.kind === 'commune') {
-      document.getElementById('commune-filtre')?.focus()
-      return
-    }
+    if (!draftRef.current) return
     headingRef.current?.focus()
   }, [stepIndex, opened, motiveCursor])
 
@@ -477,22 +470,6 @@ export function Interview() {
         </section>
       ) : null}
 
-      {step.kind === 'commune' ? (
-        <section className="mt-6">
-          <h1 ref={headingRef} tabIndex={-1} className="text-[1.65rem] font-extrabold leading-tight tracking-tight outline-none">
-            {questionText('commune')}
-          </h1>
-          <p className="mt-2 text-base text-muted">{questionNote('commune')}</p>
-          <PlacePicker
-            label="Commune"
-            inputId="commune-filtre"
-            value={draft.answers.commune}
-            domicile={false}
-            onChange={({ value }) => updateAnswers({ commune: value })}
-          />
-        </section>
-      ) : null}
-
       {step.kind === 'address' ? (
         <section className="mt-6">
           <h1 ref={headingRef} tabIndex={-1} className="text-[1.65rem] font-extrabold leading-tight tracking-tight outline-none">
@@ -513,8 +490,19 @@ export function Interview() {
               placeholder="Appartement 12"
               onChange={(complement) => updateAnswers({ complement })}
             />
+            <MapsLink answers={draft.answers} />
+            <div className="grid gap-2">
+              <span className="font-bold">{questionText('commune')}</span>
+              <p className="text-base text-muted">{questionNote('commune')}</p>
+              <PlacePicker
+                label={questionText('commune')}
+                inputId="commune-filtre"
+                value={draft.answers.commune}
+                domicile={false}
+                onChange={({ value }) => updateAnswers({ commune: value })}
+              />
+            </div>
           </div>
-          <MapsLink answers={draft.answers} className="mt-2" />
         </section>
       ) : null}
 

@@ -236,7 +236,7 @@ export const QUESTIONNAIRE: readonly QuestionnairePart[] = [
     questions: [
       {
         id: 'who',
-        ask: 'Qui est la personne ?',
+        ask: 'Enquêté',
         note: 'Facultatif.',
         children: [
           { id: 'civility', ask: 'Civilité', choices: labels(CIVILITY), inline: true },
@@ -245,17 +245,13 @@ export const QUESTIONNAIRE: readonly QuestionnairePart[] = [
         ],
       },
       {
-        id: 'commune',
-        ask: 'Dans quelle commune habitez-vous ?',
-        note: 'Une commune absente de la liste peut être saisie.',
-      },
-      {
         id: 'address',
-        ask: 'Quelle est son adresse ?',
-        note: 'Facultatif. La seconde ligne précise l’appartement ou le bâtiment.',
+        ask: 'Adresse',
+        note: 'L’adresse est facultative. La seconde ligne précise l’appartement ou le bâtiment.',
         children: [
           { id: 'street', ask: 'Adresse' },
           { id: 'complement', ask: 'Complément' },
+          { id: 'commune', ask: 'Commune', note: 'Une commune absente de la liste peut être saisie.' },
         ],
       },
     ],

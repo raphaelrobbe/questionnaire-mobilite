@@ -33,30 +33,30 @@ describe('brouillon', () => {
     expect(draft?.answers.people[0]?.drive).toBe('oui')
     expect(draft && draft.step).toBeLessThan(20)
     const household = sanitizeDraft({ step: 4, answers: { commune: 'Pontarlier' } })
-    expect(household?.step).toBe(5)
+    expect(household?.step).toBe(4)
     const consent = sanitizeDraft({ step: 3, answers: { commune: 'Pontarlier' } })
-    expect(consent?.step).toBe(3)
+    expect(consent?.step).toBe(2)
     const current = sanitizeDraft({ step: 4, answers: { commune: 'Pontarlier', visits: [] } })
-    expect(current?.step).toBe(4)
+    expect(current?.step).toBe(3)
     const contact = sanitizeDraft({ step: 10, answers: { commune: 'Pontarlier', visits: [] } })
-    expect(contact?.step).toBe(17)
+    expect(contact?.step).toBe(16)
     const kept = sanitizeDraft({ step: 10, answers: { commune: 'Pontarlier', visits: [], handicap: '' } })
-    expect(kept?.step).toBe(16)
+    expect(kept?.step).toBe(15)
     const shifted = sanitizeDraft({
       step: 11,
       answers: { visits: [], handicap: '', difficulties: {}, lifeChoices: { selected: [] } },
     })
-    expect(shifted?.step).toBe(15)
+    expect(shifted?.step).toBe(14)
     const stayed = sanitizeDraft({
       step: 11,
       answers: { visits: [], handicap: '', difficulties: {}, lifeChoices: { selected: [] }, modeReasons: { selected: [], note: '' } },
     })
-    expect(stayed?.step).toBe(11)
+    expect(stayed?.step).toBe(10)
     const barriers = sanitizeDraft({
       step: 12,
       answers: { visits: [], handicap: '', difficulties: {}, lifeChoices: { selected: [] }, modeReasons: { selected: [], note: '' } },
     })
-    expect(barriers?.step).toBe(15)
+    expect(barriers?.step).toBe(14)
     const keptBarrier = sanitizeDraft({
       step: 12,
       answers: {
@@ -68,7 +68,7 @@ describe('brouillon', () => {
         modeBarriers: { selected: [], note: '' },
       },
     })
-    expect(keptBarrier?.step).toBe(13)
+    expect(keptBarrier?.step).toBe(12)
     const walk = sanitizeDraft({
       step: 13,
       answers: {
@@ -80,7 +80,7 @@ describe('brouillon', () => {
         modeBarriers: { selected: [], note: '' },
       },
     })
-    expect(walk?.step).toBe(15)
+    expect(walk?.step).toBe(14)
     const keptWalk = sanitizeDraft({
       step: 13,
       answers: {
@@ -93,11 +93,11 @@ describe('brouillon', () => {
         walkDistance: { choice: '', note: '' },
       },
     })
-    expect(keptWalk?.step).toBe(14)
+    expect(keptWalk?.step).toBe(13)
     const offers = sanitizeDraft({ step: 9, answers: { commune: 'Pontarlier', visits: [], handicap: '' } })
-    expect(offers?.step).toBe(10)
+    expect(offers?.step).toBe(9)
     const same = sanitizeDraft({ step: 9, answers: { commune: 'Pontarlier', visits: [], handicap: '', difficulties: { groups: [] } } })
-    expect(same?.step).toBe(9)
+    expect(same?.step).toBe(8)
     const review = sanitizeDraft({
       step: 18,
       answers: {
@@ -111,7 +111,7 @@ describe('brouillon', () => {
         walkDistance: { choice: '', note: '' },
       },
     })
-    expect(review?.step).toBe(19)
+    expect(review?.step).toBe(18)
     const closing = sanitizeDraft({
       step: 18,
       answers: {
@@ -126,7 +126,7 @@ describe('brouillon', () => {
         closingNote: '',
       },
     })
-    expect(closing?.step).toBe(18)
+    expect(closing?.step).toBe(17)
     const samples = testSampleDrafts(['PAUL-0001', 'JEAN-0002', 'LEAS-0003', 'GERA-0004'])
     expect(samples.map((draft) => `${draft.answers.civilite} ${draft.answers.prenom} ${draft.answers.nom}`)).toEqual([
       'madame Paule Auchon',
@@ -159,9 +159,13 @@ describe('brouillon', () => {
 
   test('depuis l’accueil, une fiche en préparation s’ouvre sur la visite', () => {
     const early = sanitizeDraft({ step: 1, answers: { prenom: 'Ada', commune: 'Pontarlier' } })
-    expect(early && continueStep(early)).toBe(3)
+    expect(early && continueStep(early)).toBe(2)
     const started = sanitizeDraft({ step: 7, answers: { prenom: 'Ada', visits: [], handicap: '', difficulties: { groups: [] }, lifeChoices: { selected: [] }, modeReasons: { selected: [] } } })
-    expect(started && continueStep(started)).toBe(7)
+    expect(started && continueStep(started)).toBe(6)
+    const merged = sanitizeDraft({ step: 2, addressWithCommune: true, answers: { visits: [] } })
+    expect(merged?.step).toBe(2)
+    const split = sanitizeDraft({ step: 2, answers: { visits: [] } })
+    expect(split?.step).toBe(1)
   })
 
   test('réordonne les fiches choisies et laisse les autres à leur place', () => {

@@ -578,7 +578,6 @@ export const MOTOR_OPTIONS: Labeled<Motor>[] = [
 
 export type Step =
   | { kind: 'name' }
-  | { kind: 'commune' }
   | { kind: 'address' }
   | { kind: 'visit' }
   | { kind: 'consent' }
@@ -669,7 +668,6 @@ export function emptyAnswers(): Answers {
 export function buildSteps(_answers: Answers): Step[] {
   return [
     { kind: 'name' },
-    { kind: 'commune' },
     { kind: 'address' },
     { kind: 'visit' },
     { kind: 'consent' },
@@ -994,7 +992,7 @@ export function issueForContact(answers: Answers): string | null {
 
 export function stepIssue(step: Step, answers: Answers): string | null {
   if (step.kind === 'visit') return answers.visitPick ? null : 'Choisissez ce qui s’est passé.'
-  if (step.kind === 'commune') return issueForCommune(answers)
+  if (step.kind === 'address') return issueForCommune(answers)
   if (step.kind === 'household') return issueForHousehold(answers)
   if (step.kind === 'vehicles') return issueForVehicles(answers)
   if (step.kind === 'contact') return issueForContact(answers)
